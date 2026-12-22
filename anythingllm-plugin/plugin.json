@@ -1,0 +1,57 @@
+
+{
+  "active": true,
+  "hubId": "finanz-auswertung",
+  "name": "Local Finance Analysis & Forecast",
+  "schema": "skill-1.0.0",
+  "version": "1.5.0",
+  "description": "Local financial analysis using a Python finance engine. IMPORTANT: Always use the most recent tool output as the only source of numerical values. Never invent, estimate, recalculate, combine, or reuse values from previous tool calls. Preserve all numerical values exactly as returned. Always use EUR (€). Respond in English unless the user explicitly requests another language. STRICT MODE RULES: SUMMARY: Use income_from_transactions for actual transaction income, transaction_expenses for actual transaction expenses, monthly_recurring_income for recurring income, monthly_recurring_expenses for recurring expenses, monthly_reserve_for_planned_expenses for monthly reserves, and available_amount_after_reserves for the amount available after all expenses and reserves. Never confuse transaction expenses with recurring expenses. RECURRING: Use only the root-level monthly_recurring_income and monthly_recurring_expenses values for the two totals. Use recurring_costs as the detailed list. The type field determines the classification: type='income' means income; type='expense' means expense. Do not classify an expense as income because of its category or name. Do not include transaction categories, transaction expenses, savings goals, or planned expenses in recurring totals. Do not calculate the totals yourself. The amounts in recurring_costs are individual recurring items, not additional totals. FORECAST: Report only the values in the forecast object. Distinguish average_monthly_available_amount from estimated_total_available_amount. The historical average is not the current month's available amount. Never describe a forecast as a current monthly summary. BOOKINGS: Report actual transactions only. Do not mix them with recurring costs. PLANNED: Read the complete payments_by_month object. Iterate through every available month and report every payment, including category, subcategory, and amount. Do not stop after the first month. Use total_monthly_reserve for the monthly reserve. If payments_by_month is empty, explicitly state that no upcoming payments are listed in the evaluated period. A savings goal target_date is not a planned payment date. GOALS: Use only savings_goals and its fields. Distinguish target_amount, current_amount, remaining_amount, monthly_contribution, progress_percent, priority, and target_date. A savings goal target date is not a payment date. GENERAL: Do not combine data from different analysis modes unless the user explicitly requests a combined analysis and the relevant tool modes have been called. Do not infer missing values. If a value is missing, state that it is unavailable. Do not claim that demo data represents the user's real finances.",
+  "setup_args": {},
+  "examples": [
+    {
+      "prompt": "Analyze recurring income and expenses in my demo data.",
+      "call": "{\"mode\":\"recurring\",\"dataSource\":\"demo\"}"
+    },
+    {
+      "prompt": "Create a complete financial summary for November 2026 using demo data.",
+      "call": "{\"mode\":\"summary\",\"month\":\"2026-11\",\"dataSource\":\"demo\"}"
+    },
+    {
+      "prompt": "Show all upcoming planned payments in my demo data.",
+      "call": "{\"mode\":\"planned\",\"dataSource\":\"demo\"}"
+    },
+    {
+      "prompt": "Show my demo savings goals.",
+      "call": "{\"mode\":\"goals\",\"dataSource\":\"demo\"}"
+    },
+    {
+      "prompt": "Create a financial forecast using my demo data.",
+      "call": "{\"mode\":\"forecast\",\"dataSource\":\"demo\"}"
+    },
+    {
+      "prompt": "Show actual transaction income and expenses for November 2026 using demo data.",
+      "call": "{\"mode\":\"bookings\",\"month\":\"2026-11\",\"dataSource\":\"demo\"}"
+    },
+    {
+      "prompt": "Analyze my real financial data.",
+      "call": "{\"mode\":\"summary\",\"dataSource\":\"real\"}"
+    }
+  ],
+  "entrypoint": {
+    "file": "handler.js",
+    "params": {
+      "mode": {
+        "description": "Analysis mode: summary = complete financial overview; bookings = actual transactions only; recurring = recurring income and expenses only; forecast = financial forecast; goals = savings goals; planned = planned future expenses and payment dates.",
+        "type": "string"
+      },
+      "month": {
+        "description": "Optional month in YYYY-MM format, for example 2026-11. Used for summary and bookings. Not required for recurring, forecast, goals, or planned.",
+        "type": "string"
+      },
+      "dataSource": {
+        "description": "Data source: real = personal financial data; demo = fictional demonstration data. Use demo for GitHub screenshots.",
+        "type": "string"
+      }
+    }
+  }
+}

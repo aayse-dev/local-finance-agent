@@ -1,0 +1,66 @@
+# ==========================================
+# Personal and demonstration financial data
+# Never upload financial files to GitHub
+# ==========================================
+
+data/*.xlsx
+data/*.xls
+data/*.xlsm
+
+# SQLite databases and temporary database files
+data/*.db
+data/*.db-*
+data/*.sqlite
+data/*.sqlite-*
+data/*.sqlite3
+data/*.sqlite3-*
+
+# ==========================================
+# Development helper scripts - keep locally
+# ==========================================
+
+src/
+
+# ==========================================
+# Python cache and compiled files
+# ==========================================
+
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+
+# ==========================================
+# Virtual environments
+# ==========================================
+
+.venv/
+venv/
+env/
+
+# ==========================================
+# Local configuration and secrets
+# ==========================================
+
+.env
+.env.*
+!.env.example
+config.local.json
+
+# ==========================================
+# Logs and temporary files
+# ==========================================
+
+*.log
+*.tmp
+*.bak
+~$*
+
+# ==========================================
+# IDE and operating system files
+# ==========================================
+
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
